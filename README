@@ -186,6 +186,8 @@ programs:
    #modify the destination in CMakeLists.txt if /usr/local is not acceptable
    mkdir build
    cd build
+   cmake -S .. -B .
+   # If you have newer versions of cmake, -DCMAKE_POLICY_VERSION_MINIMUM=3.5 might be needed
    make
    make install
    cd ..
@@ -355,6 +357,11 @@ History
   (Note, version numbers in files represent the libUEMF release where it was last modified, so not
   all files will show the same version numbers in each release.)
 
+0.2.9 2025-11-02
+  Updated uemf.h and uemf.c with new drawing_size_100th method to use 100th of a milimeter frame data 
+    in the EMF Metafile Header
+  Added cmake command to build instructions
+  Added simple .gitignore for build folder
 0.2.8 2020-05-13
   Fixed warnings from newer compilers.
   Fixed truncation of one string in testbed outputs files,
